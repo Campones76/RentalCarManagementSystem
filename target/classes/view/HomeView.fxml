@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Button?>
+<?import javafx.geometry.Insets?>
+
+<HBox xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="io.github.campones76.rentalcarmanagementsystem.controller.HomeController"
+      prefWidth="800" prefHeight="600">
+
+    <!-- Navbar -->
+    <fx:include source="Navbar.fxml" />
+
+    <!-- Main content area -->
+    <VBox prefWidth="800" prefHeight="600" HBox.hgrow="ALWAYS">
+
+        <!-- Add margin between Navbar and the top content -->
+        <VBox.margin>
+            <Insets left="20" />
+        </VBox.margin>
+
+        <!-- Top half with dark blue background -->
+        <VBox style="-fx-background-color: darkblue;" prefWidth="800" prefHeight="300" alignment="CENTER" VBox.vgrow="ALWAYS">
+            <Button fx:id="counterPageButton" text="Counter Page" />
+            <Button fx:id="helloWorldPageButton" text="Hello World Page" />
+        </VBox>
+
+        <!-- Bottom half with light coral background -->
+        <VBox style="-fx-background-color: lightcoral;" prefWidth="800" prefHeight="300">
+            <!-- Add content here if needed -->
+        </VBox>
+    </VBox>
+
+</HBox>
