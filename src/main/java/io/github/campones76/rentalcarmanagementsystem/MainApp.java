@@ -96,6 +96,8 @@ public class MainApp extends Application {
     }
 
     public static void main(String[] args) {
+        System.out.println("Starting CarRentalGO...");
         launch(args);
+        System.out.println("CarRentalGO stoped!");
     }
 }
