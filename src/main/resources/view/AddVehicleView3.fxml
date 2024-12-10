@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<!--Original spacing: 10-->
+<HBox spacing="20" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="io.github.campones76.rentalcarmanagementsystem.controller.AddVehicleController">
+    <fx:include source="Navbar.fxml" />
+    <VBox spacing="10" alignment="CENTER">
+    <Label text="Add New Vehicle" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+
+    <Label text="Make:" />
+    <TextField fx:id="makeField" />
+
+    <Label text="Model:" />
+    <TextField fx:id="modelField" />
+
+    <Label text="Year:" />
+    <Spinner fx:id="yearSpinner" />
+
+    <Label text="License Plate:" />
+    <TextField fx:id="licensePlateField" />
+
+    <Label text="VIN:" />
+    <TextField fx:id="vinField" />
+
+    <Label text="Daily Rate:" />
+    <TextField fx:id="dailyRateField" />
+
+    <Label text="Status:" />
+    <ComboBox fx:id="statusComboBox" />
+
+    <Label text="Location:" />
+    <ComboBox fx:id="locationComboBox" />
+
+    <Button text="Save" fx:id="submitButton" />
+    <Button text="Cancel" fx:id="cancelButton" />
+</VBox>
+
+</HBox>

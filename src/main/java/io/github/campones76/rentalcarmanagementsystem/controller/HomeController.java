@@ -7,23 +7,18 @@ import io.github.campones76.rentalcarmanagementsystem.MainApp;
 public class HomeController {
 
     @FXML
-    private Button counterPageButton;
+    private Button addCustomerPageButton;
 
     @FXML
-    private Button helloWorldPageButton;
-
-    @FXML
-    private Button page3Button;
+    private Button addVehiclePageButton;
 
     @FXML
     private Button page4Button;
 
     @FXML
     public void initialize() {
-        counterPageButton.setOnAction(event -> MainApp.loadPage("CounterView"));
-        helloWorldPageButton.setOnAction(event -> MainApp.loadPage("HelloWorldView"));
-      //  page3Button.setOnAction(event -> MainApp.loadPage("Page3View"));
-       // page4Button.setOnAction(event -> MainApp.loadPage("Page4View"));
+        addCustomerPageButton.setOnAction(event -> MainApp.loadPage("AddCustomerView"));
+        addVehiclePageButton.setOnAction(event -> MainApp.loadPage("AddVehicleView"));
     }
 }
 

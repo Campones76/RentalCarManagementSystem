@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<HBox spacing="20" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="io.github.campones76.rentalcarmanagementsystem.controller.AddVehicleController"
+      style="-fx-background-color: #f9f9f9; -fx-padding: 20;">
+    <!-- Include Navigation Bar -->
+    <fx:include source="Navbar.fxml" />
+
+    <!-- Main Form Layout -->
+    <VBox spacing="15" alignment="CENTER" style="-fx-padding: 20; -fx-background-radius: 8; -fx-background-color: white; -fx-effect: dropshadow(gaussian, lightgray, 10, 0, 0, 5);">
+        <Label text="Add New Vehicle" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #333;" />
+
+        <!-- Form Fields -->
+        <GridPane hgap="10" vgap="15" alignment="CENTER" style="-fx-padding: 10;">
+            <Label text="Make:" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+            <TextField fx:id="makeField" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+
+            <Label text="Model:" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+            <TextField fx:id="modelField" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+
+            <Label text="Year:" GridPane.rowIndex="2" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+            <Spinner fx:id="yearSpinner" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+
+            <!-- Add Category VBox within GridPane -->
+            <VBox fx:id="categoryVBox" spacing="5" GridPane.rowIndex="8" GridPane.columnIndex="0" GridPane.columnSpan="2">
+                <Label text="Segment" />
+            </VBox>
+
+            <Label text="License Plate:" GridPane.rowIndex="3" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+            <TextField fx:id="licensePlateField" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+
+            <Label text="VIN:" GridPane.rowIndex="4" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+            <TextField fx:id="vinField" GridPane.rowIndex="4" GridPane.columnIndex="1" />
+
+            <Label text="Daily Rate:" GridPane.rowIndex="5" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+            <TextField fx:id="dailyRateField" GridPane.rowIndex="5" GridPane.columnIndex="1" />
+
+            <Label text="Status:" GridPane.rowIndex="6" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+            <ComboBox fx:id="statusComboBox" GridPane.rowIndex="6" GridPane.columnIndex="1" />
+
+            <Label text="Location:" GridPane.rowIndex="7" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+            <ComboBox fx:id="locationComboBox" GridPane.rowIndex="7" GridPane.columnIndex="1" />
+        </GridPane>
+
+        <!-- Buttons -->
+        <HBox spacing="10" alignment="CENTER" style="-fx-padding: 10;">
+            <Button text="Save" fx:id="submitButton" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-padding: 10 20; -fx-font-size: 14px;" />
+            <Button text="Cancel" fx:id="cancelButton" style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-padding: 10 20; -fx-font-size: 14px;" />
+        </HBox>
+    </VBox>
+</HBox>

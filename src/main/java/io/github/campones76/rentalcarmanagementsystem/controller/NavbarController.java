@@ -14,6 +14,10 @@ public class NavbarController {
     @FXML
     private Button homeButton;
     @FXML
+    private Button addCustomerPageButton;
+    @FXML
+    private Button addVehiclePageButton;
+    @FXML
     private Button aboutButton;
     @FXML
     private Button manageFleetButton;
@@ -24,6 +28,8 @@ public class NavbarController {
     @FXML
     public void initialize() {
         homeButton.setOnAction(event -> MainApp.loadPage("HomeView"));
+        addCustomerPageButton.setOnAction(event -> MainApp.loadPage("AddCustomerView"));
+        addVehiclePageButton.setOnAction(event -> MainApp.loadPage("AddVehicleView"));
         //homeButton.setOnAction(event -> navigateTo("HomeView"));
 
         //aboutButton.setOnAction(event -> navigateTo("About"));

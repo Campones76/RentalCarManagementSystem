@@ -9,8 +9,8 @@
       fx:controller="io.github.campones76.rentalcarmanagementsystem.controller.HomeController"
       prefWidth="800" prefHeight="600">
 
-    <!-- Navbar -->
-    <fx:include source="Navbar.fxml" />
+    <!-- Navbar
+    <fx:include source="Navbar.fxml" />-->
 
     <!-- Main content area -->
     <VBox prefWidth="800" prefHeight="600" HBox.hgrow="ALWAYS">
@@ -22,8 +22,10 @@
 
         <!-- Top half with dark blue background -->
         <VBox style="-fx-background-color: darkblue;" prefWidth="800" prefHeight="300" alignment="CENTER" VBox.vgrow="ALWAYS">
-            <Button fx:id="counterPageButton" text="Counter Page" />
-            <Button fx:id="helloWorldPageButton" text="Hello World Page" />
+           <!-- <Button fx:id="counterPageButton" text="Counter Page" />
+            <Button fx:id="helloWorldPageButton" text="Hello World Page" />-->
+            <Button fx:id="addCustomerPageButton" text="Add User" />
+            <Button fx:id="addVehiclePageButton" text="Add Vehicle" />
         </VBox>
 
         <!-- Bottom half with light coral background -->

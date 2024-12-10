@@ -3,12 +3,15 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.control.Button?>
 
-<HBox xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+<?import javafx.scene.layout.VBox?>
+<VBox xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="io.github.campones76.rentalcarmanagementsystem.controller.NavbarController"
       style="-fx-background-color: #333; -fx-padding: 10;" spacing="10">
-    <Button text="Home" fx:id="homeButton" style="-fx-text-fill: #140000;" />
+    <Button text="Home" fx:id="homeButton" style="-fx-text-fill: #140000; -fx-alignment: center; -fx-pref-width: 100; -fx-pref-height: 25;" />
+    <Button text="Add Customer" fx:id="addCustomerPageButton" style="-fx-text-fill: #140000; -fx-alignment: center; -fx-pref-width: 100; -fx-pref-height: 25;" />
+    <Button text="Add Vehicle" fx:id="addVehiclePageButton" style="-fx-text-fill: #140000; -fx-alignment: center; -fx-pref-width: 100; -fx-pref-height: 25;" />
     <!--
     <Button text="About" fx:id="aboutButton" style="-fx-text-fill: white;" />
     <Button text="Contact" fx:id="contactButton" style="-fx-text-fill: white;" />
     -->
-</HBox>
+</VBox>

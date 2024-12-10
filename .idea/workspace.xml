@@ -5,20 +5,40 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="536564ad-2665-4561-ba68-517e58114472" name="Changes" comment="Newest Version:&#10;Contains a working GUI">
-      <change afterPath="$PROJECT_DIR$/src/main/java/io/github/campones76/rentalcarmanagementsystem/backend/DB/ConnectionDB.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/io/github/campones76/rentalcarmanagementsystem/backend/DB/CreateDB.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/io/github/campones76/rentalcarmanagementsystem/backend/DB/OperationsDB.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/io/github/campones76/rentalcarmanagementsystem/tests/DBconnectionTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/dataSources.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/io/github/campones76/rentalcarmanagementsystem/MetroStyleButtonApp.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/io/github/campones76/rentalcarmanagementsystem/SystemTrayNotification.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/io/github/campones76/rentalcarmanagementsystem/controller/AddCustomerController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/io/github/campones76/rentalcarmanagementsystem/controller/AddVehicleController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/io/github/campones76/rentalcarmanagementsystem/util/NotificationBuilderUtil.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/view/AddCustomerView.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/view/AddCustomerView3.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/view/AddVehicleView.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/view/AddVehicleView3.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/io/github/campones76/rentalcarmanagementsystem/MainApp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/io/github/campones76/rentalcarmanagementsystem/MainApp.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/module-info.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/view/HelloWorldView.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/view/HelloWorldView.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/io/github/campones76/rentalcarmanagementsystem/backend/DB/ConnectionDB.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/io/github/campones76/rentalcarmanagementsystem/backend/DB/ConnectionDB.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/io/github/campones76/rentalcarmanagementsystem/backend/DB/CreateDB.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/io/github/campones76/rentalcarmanagementsystem/backend/DB/CreateDB.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/io/github/campones76/rentalcarmanagementsystem/backend/DB/OperationsDB.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/io/github/campones76/rentalcarmanagementsystem/backend/DB/OperationsDB.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/io/github/campones76/rentalcarmanagementsystem/controller/CounterController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/io/github/campones76/rentalcarmanagementsystem/controller/HelloWorldController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/io/github/campones76/rentalcarmanagementsystem/controller/HomeController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/io/github/campones76/rentalcarmanagementsystem/controller/HomeController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/io/github/campones76/rentalcarmanagementsystem/controller/NavbarController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/io/github/campones76/rentalcarmanagementsystem/controller/NavbarController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/io/github/campones76/rentalcarmanagementsystem/tests/DBconnectionTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/io/github/campones76/rentalcarmanagementsystem/tests/DBconnectionTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/view/CounterView.fxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/view/HelloWorldView.fxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/view/HomeView.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/view/HomeView.fxml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/view/Navbar.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/view/Navbar.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/io/github/campones76/rentalcarmanagementsystem/MainApp$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/io/github/campones76/rentalcarmanagementsystem/MainApp$1.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/io/github/campones76/rentalcarmanagementsystem/MainApp.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/io/github/campones76/rentalcarmanagementsystem/MainApp.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/module-info.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/module-info.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/view/HelloWorldView.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/view/HelloWorldView.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/io/github/campones76/rentalcarmanagementsystem/controller/CounterController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/io/github/campones76/rentalcarmanagementsystem/controller/HelloWorldController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/io/github/campones76/rentalcarmanagementsystem/controller/HomeController.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/io/github/campones76/rentalcarmanagementsystem/controller/HomeController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/io/github/campones76/rentalcarmanagementsystem/controller/NavbarController.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/io/github/campones76/rentalcarmanagementsystem/controller/NavbarController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/view/CounterView.fxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/view/HelloWorldView.fxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/view/HomeView.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/view/HomeView.fxml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/view/Navbar.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/view/Navbar.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -37,12 +57,19 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="KubernetesApiPersistence">{}</component>
+  <component name="KubernetesApiProvider">{
+  &quot;isMigrated&quot;: true
+}</component>
   <component name="MavenImportPreferences">
     <option name="generalSettings">
       <MavenGeneralSettings>
         <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
       </MavenGeneralSettings>
     </option>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 3
@@ -57,23 +84,37 @@
   </component>
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
+    &quot;Application.CreateDB.executor&quot;: &quot;Run&quot;,
     &quot;Application.DBconnectionTest.executor&quot;: &quot;Run&quot;,
     &quot;Application.HelloApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Application.MacNotification.executor&quot;: &quot;Run&quot;,
     &quot;Application.Main.executor&quot;: &quot;Run&quot;,
     &quot;Application.MainApp.executor&quot;: &quot;Run&quot;,
+    &quot;Application.MetroStyleButtonApp.executor&quot;: &quot;Run&quot;,
+    &quot;Application.SystemTrayNotification.executor&quot;: &quot;Run&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
     &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
+    &quot;database.data.extractors.current.export.id&quot;: &quot;SQL Inserts&quot;,
+    &quot;database.data.extractors.current.id&quot;: &quot;SQL Inserts&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/Users/School/Documents/IntelIJ/RentalCarManagementSystem/src/main/java/io/github/campones76/rentalcarmanagementsystem&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/School/Documents/IntelIJ/RentalCarManagementSystem/src/main/resources/view&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;reference.settings.project.maven.importing&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;reference.settings.project.maven.repository.indices&quot;,
     &quot;show.migrate.to.gradle.popup&quot;: &quot;false&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  },
+  &quot;keyToStringList&quot;: {
+    &quot;DatabaseDriversLRU&quot;: [
+      &quot;sqlserver&quot;
+    ]
   }
 }</component>
   <component name="RecentsManager">
@@ -81,6 +122,7 @@
       <recent name="io.github.campones76.rentalcarmanagementsystem.controllers" />
     </key>
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/main/resources/view" />
       <recent name="$PROJECT_DIR$/src/main/java/io/github/campones76/rentalcarmanagementsystem" />
       <recent name="$PROJECT_DIR$/src/main/resources" />
       <recent name="$PROJECT_DIR$/src/main/java/io/github/campones76/rentalcarmanagementsystem/views" />
@@ -91,6 +133,9 @@
     </key>
     <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
       <recent name="" />
+    </key>
+    <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="io.github.campones76.rentalcarmanagementsystem.util" />
     </key>
   </component>
   <component name="RunManager" selected="Application.MainApp">
@@ -107,12 +152,12 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="io.github.campones76.rentalcarmanagementsystem.Main" />
+    <configuration name="MacNotification" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="io.github.campones76.rentalcarmanagementsystem.util.MacNotification" />
       <module name="RentalCarManagementSystem" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="io.github.campones76.rentalcarmanagementsystem.MainApp" />
+          <option name="PATTERN" value="io.github.campones76.rentalcarmanagementsystem.util.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -133,11 +178,39 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="MetroStyleButtonApp" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="io.github.campones76.rentalcarmanagementsystem.MetroStyleButtonApp" />
+      <module name="RentalCarManagementSystem" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="io.github.campones76.rentalcarmanagementsystem.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="SystemTrayNotification" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="io.github.campones76.rentalcarmanagementsystem.SystemTrayNotification" />
+      <module name="RentalCarManagementSystem" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="io.github.campones76.rentalcarmanagementsystem.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <recent_temporary>
       <list>
         <item itemvalue="Application.MainApp" />
+        <item itemvalue="Application.MetroStyleButtonApp" />
+        <item itemvalue="Application.MacNotification" />
+        <item itemvalue="Application.SystemTrayNotification" />
         <item itemvalue="Application.DBconnectionTest" />
-        <item itemvalue="Application.Main" />
       </list>
     </recent_temporary>
   </component>
@@ -167,6 +240,19 @@
       <workItem from="1732129129271" duration="944000" />
       <workItem from="1732145745184" duration="1401000" />
       <workItem from="1732184690944" duration="3075000" />
+      <workItem from="1732212809044" duration="399000" />
+      <workItem from="1732286956468" duration="3428000" />
+      <workItem from="1732299835953" duration="4295000" />
+      <workItem from="1732546427953" duration="741000" />
+      <workItem from="1732819566294" duration="2990000" />
+      <workItem from="1732892037302" duration="8159000" />
+      <workItem from="1732927646100" duration="25000" />
+      <workItem from="1733154424458" duration="1179000" />
+      <workItem from="1733236779776" duration="9106000" />
+      <workItem from="1733691378094" duration="3751000" />
+      <workItem from="1733759351520" duration="802000" />
+      <workItem from="1733761993214" duration="1096000" />
+      <workItem from="1733763422555" duration="176000" />
     </task>
     <task id="LOCAL-00001" summary="Newest Version:&#10;Contains a working GUI">
       <option name="closed" value="true" />
@@ -212,6 +298,9 @@
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/RentalCarManagementSystem$Main.ic" NAME="Main Coverage Results" MODIFIED="1731339644760" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
       <FILTER>io.github.campones76.rentalcarmanagementsystem.*</FILTER>
+    </SUITE>
+    <SUITE FILE_PATH="coverage/RentalCarManagementSystem$MainApp.ic" NAME="MainApp Coverage Results" MODIFIED="1733694465183" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>io.github.campones76.rentalcarmanagementsystem.MainApp</FILTER>
     </SUITE>
   </component>
 </project>

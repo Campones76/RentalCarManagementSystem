@@ -1,5 +1,6 @@
 package io.github.campones76.rentalcarmanagementsystem;
 
+import io.github.campones76.rentalcarmanagementsystem.util.NotificationBuilderUtil;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -13,6 +14,16 @@ public class MainApp extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
+        /*var builder = Toast.builder();
+        builder.title("My Title");
+        builder.content("Some content");
+
+        builder.toast();*/
+        String title = "Notification System Test";
+        String message = "TESTE";
+        String iconPath = ""; // Ensure this path is correct for your project
+        NotificationBuilderUtil.showNotification(title, message, iconPath);
+
         primaryStage = stage;
         primaryStage.setWidth(900);
         primaryStage.setHeight(600);

@@ -3,6 +3,7 @@ package io.github.campones76.rentalcarmanagementsystem.tests;
 import java.sql.*;
 
 import static io.github.campones76.rentalcarmanagementsystem.backend.DB.ConnectionDB.connectionString;
+import static io.github.campones76.rentalcarmanagementsystem.backend.DB.OperationsDB.closeResources;
 
 public class DBconnectionTest {
     public static void main(String[] args) {
@@ -19,9 +20,10 @@ public class DBconnectionTest {
             while ( resultSet.next() ) {
                 System.out.println(resultSet.getString("customer_id"));
             }
-            resultSet.close();
+            /*resultSet.close();
             statement.close();
-            connection.close();
+            connection.close();*/
+            closeResources(connection, statement, resultSet);
         } catch (SQLException e){
             e.printStackTrace();
         }
