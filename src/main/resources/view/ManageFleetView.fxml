@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="io.github.campones76.rentalcarmanagementsystem.controller.ManageFleetController"
+      spacing="20" style="-fx-padding: 20; -fx-background-color: #f9f9f9;">
+    <!-- Include Navigation Bar -->
+    <fx:include source="Navbar.fxml" />
+    <!-- Main Form Layout -->
+    <VBox spacing="20" style="-fx-padding: 20;">
+        <Label text="Vehicle List" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+
+        <TableView fx:id="vehicleTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn text="ID" fx:id="idColumn" prefWidth="70" />
+                <TableColumn text="Make" fx:id="makeColumn" prefWidth="150" />
+                <TableColumn text="Model" fx:id="modelColumn" prefWidth="150" />
+                <TableColumn text="Year" fx:id="yearColumn" prefWidth="100" />
+                <TableColumn text="License Plate" fx:id="licensePlateColumn" prefWidth="150" />
+                <TableColumn text="Status" fx:id="statusColumn" prefWidth="150" />
+                <TableColumn text="Location" fx:id="locationColumn" prefWidth="250" />
+            </columns>
+            <placeholder>
+                <Label text="No vehicles available. :(" />
+            </placeholder>
+        </TableView>
+
+        <HBox spacing="10" alignment="CENTER">
+            <!--<Button text="Cancel" fx:id="cancelButton" />-->
+            <Button text="Previous" fx:id="previousButton" />
+            <Label fx:id="pageLabel" text="Page 1" />
+            <Button text="Next" fx:id="nextButton" />
+        </HBox>
+    </VBox>
+</HBox>

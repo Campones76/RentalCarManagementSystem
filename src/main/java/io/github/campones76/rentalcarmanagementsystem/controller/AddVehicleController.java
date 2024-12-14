@@ -12,17 +12,24 @@ import java.sql.PreparedStatement;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Calendar;
+import java.util.regex.Pattern;
 
 public class AddVehicleController {
 
     @FXML
-    private TextField makeField, modelField, licensePlateField, vinField, dailyRateField;
+    private TextField makeField, modelField, licensePlateField, vinField, dailyRateField, engineDisplacementField, colourField, horsepowerField;
 
     @FXML
     private Spinner<Integer> yearSpinner;
 
     @FXML
     private ComboBox<String> statusComboBox;
+
+    @FXML
+    private ComboBox<String> transmissionTypeComboBox;
+
+    @FXML
+    private ComboBox<String> fuelTypeComboBox;
 
     @FXML
     private ComboBox<String> locationComboBox;
@@ -40,11 +47,13 @@ public class AddVehicleController {
     @FXML
     public void initialize() {
         statusComboBox.getItems().addAll("available", "rented", "under maintenance", "decommissioned");
-
+        transmissionTypeComboBox.getItems().addAll("Manual Transmission (MT)", "Automatic Transmission (AT)", "DSG - Automated Manual Transmission (AM)", "SMG - Automated Manual Transmission (AM)");
+        fuelTypeComboBox.getItems().addAll("Diesel", "Petrol", "Gasoline", "Electricity",  "LPG", "Hydrogen");
         int currentYear = Calendar.getInstance().get(Calendar.YEAR);
         yearSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1900, currentYear, currentYear));
         loadLocationComboBox();
         loadCategories();
+        restrictHorsePowerTextFieldToInt(horsepowerField);
 
         submitButton.setOnAction(event -> addVehicle());
         cancelButton.setOnAction(event -> goBack());
@@ -94,6 +103,15 @@ public class AddVehicleController {
         }
     }
 
+    private void restrictHorsePowerTextFieldToInt(TextField textField){
+        Pattern intPattern = Pattern.compile("\\d*");
+        TextFormatter<String> formatter = new TextFormatter<>(change -> {
+           String newHorsePowerText = change.getControlNewText();
+           return intPattern.matcher(newHorsePowerText).matches() ? change : null;
+        });
+        textField.setTextFormatter(formatter);
+    }
+
     private void addVehicle() {
         String make = makeField.getText();
         String model = modelField.getText();
@@ -101,33 +119,43 @@ public class AddVehicleController {
         String licensePlate = licensePlateField.getText();
         String vin = vinField.getText();
         String dailyRate = dailyRateField.getText();
+        String engineDisplacement = engineDisplacementField.getText();
+        String colour = colourField.getText();
+        String horsePower = horsepowerField.getText();
         String status = statusComboBox.getValue();
+        String fuelType = fuelTypeComboBox.getValue();
+        String transmission = transmissionTypeComboBox.getValue();
         String selectedLocationName = locationComboBox.getValue();
         RadioButton selectedCategoryButton = (RadioButton) categoryToggleGroup.getSelectedToggle();
         Integer selectedCategoryId = selectedCategoryButton != null ? categoryMap.get(selectedCategoryButton) : null;
 
-        if (!validateFields(make, model, year, licensePlate, vin, dailyRate, status, selectedLocationName, selectedCategoryId)) {
+        if (!validateFields(make, model, colour, fuelType,transmission, engineDisplacement, horsePower, year, licensePlate, vin, dailyRate, status, selectedLocationName, selectedCategoryId)) {
             System.out.println("VALIDATION FAILED");
             return;
         }
 
         Integer locationId = getLocationIdByName(selectedLocationName);
 
-        String insertSQL = "INSERT INTO Vehicles (make, model, year, license_plate, vin, daily_rate, status, location_id, category_id) "
-                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        String insertSQL = "INSERT INTO Vehicles (make, model, fuelType, transmission, year, license_plate, vin, daily_rate, engineDisplacement, colour, horsePower, status, location_id, category_id) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         try (Connection connection = DriverManager.getConnection(ConnectionDB.connectionString);
              PreparedStatement preparedStatement = connection.prepareStatement(insertSQL)) {
 
             preparedStatement.setString(1, make);
             preparedStatement.setString(2, model);
-            preparedStatement.setInt(3, year);
-            preparedStatement.setString(4, licensePlate);
-            preparedStatement.setString(5, vin);
-            preparedStatement.setBigDecimal(6, new java.math.BigDecimal(dailyRate));
-            preparedStatement.setString(7, status);
-            preparedStatement.setInt(8, locationId);
-            preparedStatement.setInt(9, selectedCategoryId);
+            preparedStatement.setString(3, fuelType);
+            preparedStatement.setString(4, transmission);
+            preparedStatement.setInt(5, year);
+            preparedStatement.setString(6, licensePlate);
+            preparedStatement.setString(7, vin);
+            preparedStatement.setBigDecimal(8, new java.math.BigDecimal(dailyRate));
+            preparedStatement.setString(9, engineDisplacement);
+            preparedStatement.setString(10, colour);
+            preparedStatement.setInt(11, Integer.parseInt(horsePower));
+            preparedStatement.setString(12, status);
+            preparedStatement.setInt(13, locationId);
+            preparedStatement.setInt(14, selectedCategoryId);
 
             int rowsAffected = preparedStatement.executeUpdate();
             System.out.println("Vehicle added successfully. Rows affected: " + rowsAffected);
@@ -150,11 +178,16 @@ public class AddVehicleController {
         return null;
     }
 
-    private boolean validateFields(String make, String model, Integer year, String licensePlate, String vin,
+    private boolean validateFields(String make, String model, String colour, String fuelType,String transmission, String engine_displacement, String horsepower, Integer year, String licensePlate, String vin,
                                    String dailyRate, String status, String locationName, Integer categoryId) {
         try {
             if (make == null || make.trim().isEmpty() ||
                     model == null || model.trim().isEmpty() ||
+                    colour == null || colour.trim().isEmpty() ||
+                    fuelType == null || fuelType.trim().isEmpty() ||
+                    transmission == null || transmission.trim().isEmpty() ||
+                    engine_displacement == null || engine_displacement.trim().isEmpty() ||
+                    horsepower == null || horsepower.trim().isEmpty() ||
                     year == null ||
                     licensePlate == null || licensePlate.trim().isEmpty() ||
                     vin == null || vin.trim().isEmpty() ||
@@ -166,6 +199,7 @@ public class AddVehicleController {
             }
 
             new java.math.BigDecimal(dailyRate);
+            Integer.parseInt(horsepower); // Basically ensures that horsepower is a valid int
             return true;
         } catch (Exception e) {
             return false;
@@ -175,10 +209,15 @@ public class AddVehicleController {
     private void clearFields() {
         makeField.clear();
         modelField.clear();
+        colourField.clear();
+        fuelTypeComboBox.setValue(null);
+        transmissionTypeComboBox.setValue(null);
         yearSpinner.getValueFactory().setValue(Calendar.getInstance().get(Calendar.YEAR));
         licensePlateField.clear();
         vinField.clear();
         dailyRateField.clear();
+        engineDisplacementField.clear();
+        horsepowerField.clear();
         statusComboBox.setValue(null);
         locationComboBox.setValue(null);
         categoryToggleGroup.selectToggle(null);

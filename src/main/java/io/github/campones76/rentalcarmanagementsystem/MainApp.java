@@ -19,10 +19,10 @@ public class MainApp extends Application {
         builder.content("Some content");
 
         builder.toast();*/
-        String title = "Notification System Test";
+        /*String title = "Notification System Test";
         String message = "TESTE";
         String iconPath = ""; // Ensure this path is correct for your project
-        NotificationBuilderUtil.showNotification(title, message, iconPath);
+        NotificationBuilderUtil.showNotification(title, message, iconPath);*/
 
         primaryStage = stage;
         primaryStage.setWidth(900);

@@ -26,6 +26,7 @@
             <Button fx:id="helloWorldPageButton" text="Hello World Page" />-->
             <Button fx:id="addCustomerPageButton" text="Add User" />
             <Button fx:id="addVehiclePageButton" text="Add Vehicle" />
+            <Button fx:id="ManageFleetPageButton" text="Manage Fleet" />
         </VBox>
 
         <!-- Bottom half with light coral background -->

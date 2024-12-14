@@ -13,12 +13,16 @@ public class HomeController {
     private Button addVehiclePageButton;
 
     @FXML
+    private Button ManageFleetPageButton;
+
+    @FXML
     private Button page4Button;
 
     @FXML
     public void initialize() {
         addCustomerPageButton.setOnAction(event -> MainApp.loadPage("AddCustomerView"));
         addVehiclePageButton.setOnAction(event -> MainApp.loadPage("AddVehicleView"));
+        ManageFleetPageButton.setOnAction(event -> MainApp.loadPage("ManageFleetView"));
     }
 }
 
