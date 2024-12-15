@@ -22,6 +22,7 @@
                 <TableColumn text="License Plate" fx:id="licensePlateColumn" prefWidth="150" />
                 <TableColumn text="Status" fx:id="statusColumn" prefWidth="150" />
                 <TableColumn text="Location" fx:id="locationColumn" prefWidth="250" />
+                <TableColumn text="Edit" fx:id="editColumn" prefWidth="70" />
             </columns>
             <placeholder>
                 <Label text="No vehicles available. :(" />

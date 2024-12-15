@@ -119,24 +119,24 @@ public class AddVehicleController {
         String licensePlate = licensePlateField.getText();
         String vin = vinField.getText();
         String dailyRate = dailyRateField.getText();
-        String engineDisplacement = engineDisplacementField.getText();
+        String engine_displacement = engineDisplacementField.getText();
         String colour = colourField.getText();
-        String horsePower = horsepowerField.getText();
+        String horsepower = horsepowerField.getText();
         String status = statusComboBox.getValue();
-        String fuelType = fuelTypeComboBox.getValue();
-        String transmission = transmissionTypeComboBox.getValue();
+        String fuel_type = fuelTypeComboBox.getValue();
+        String transmission_type = transmissionTypeComboBox.getValue();
         String selectedLocationName = locationComboBox.getValue();
         RadioButton selectedCategoryButton = (RadioButton) categoryToggleGroup.getSelectedToggle();
         Integer selectedCategoryId = selectedCategoryButton != null ? categoryMap.get(selectedCategoryButton) : null;
 
-        if (!validateFields(make, model, colour, fuelType,transmission, engineDisplacement, horsePower, year, licensePlate, vin, dailyRate, status, selectedLocationName, selectedCategoryId)) {
+        if (!validateFields(make, model, colour, fuel_type,transmission_type, engine_displacement, horsepower, year, licensePlate, vin, dailyRate, status, selectedLocationName, selectedCategoryId)) {
             System.out.println("VALIDATION FAILED");
             return;
         }
 
         Integer locationId = getLocationIdByName(selectedLocationName);
 
-        String insertSQL = "INSERT INTO Vehicles (make, model, fuelType, transmission, year, license_plate, vin, daily_rate, engineDisplacement, colour, horsePower, status, location_id, category_id) "
+        String insertSQL = "INSERT INTO Vehicles (make, model, fuel_type, transmission_type, year, license_plate, vin, daily_rate, engine_displacement, colour, horsepower, status, location_id, category_id) "
                 + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         try (Connection connection = DriverManager.getConnection(ConnectionDB.connectionString);
@@ -144,15 +144,15 @@ public class AddVehicleController {
 
             preparedStatement.setString(1, make);
             preparedStatement.setString(2, model);
-            preparedStatement.setString(3, fuelType);
-            preparedStatement.setString(4, transmission);
+            preparedStatement.setString(3, fuel_type);
+            preparedStatement.setString(4, transmission_type);
             preparedStatement.setInt(5, year);
             preparedStatement.setString(6, licensePlate);
             preparedStatement.setString(7, vin);
             preparedStatement.setBigDecimal(8, new java.math.BigDecimal(dailyRate));
-            preparedStatement.setString(9, engineDisplacement);
+            preparedStatement.setString(9, engine_displacement);
             preparedStatement.setString(10, colour);
-            preparedStatement.setInt(11, Integer.parseInt(horsePower));
+            preparedStatement.setInt(11, Integer.parseInt(horsepower));
             preparedStatement.setString(12, status);
             preparedStatement.setInt(13, locationId);
             preparedStatement.setInt(14, selectedCategoryId);
@@ -178,14 +178,14 @@ public class AddVehicleController {
         return null;
     }
 
-    private boolean validateFields(String make, String model, String colour, String fuelType,String transmission, String engine_displacement, String horsepower, Integer year, String licensePlate, String vin,
+    private boolean validateFields(String make, String model, String colour, String fuel_type,String transmission_type, String engine_displacement, String horsepower, Integer year, String licensePlate, String vin,
                                    String dailyRate, String status, String locationName, Integer categoryId) {
         try {
             if (make == null || make.trim().isEmpty() ||
                     model == null || model.trim().isEmpty() ||
                     colour == null || colour.trim().isEmpty() ||
-                    fuelType == null || fuelType.trim().isEmpty() ||
-                    transmission == null || transmission.trim().isEmpty() ||
+                    fuel_type == null || fuel_type.trim().isEmpty() ||
+                    transmission_type == null || transmission_type.trim().isEmpty() ||
                     engine_displacement == null || engine_displacement.trim().isEmpty() ||
                     horsepower == null || horsepower.trim().isEmpty() ||
                     year == null ||

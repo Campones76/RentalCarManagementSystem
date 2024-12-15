@@ -138,7 +138,6 @@ public class CreateDB {
                 + "('SUV', 'Vehicles combining the features of a car and off-road vehicle'),"
                 + "('Pickup', 'Vehicles designed with a flatbed for transporting goods or equipment'),"
                 + "('Convertible', 'Cars with a retractable roof for open-air driving'),"
-                + "('Electric', 'Vehicles powered entirely by electricity'),"
                 + "('Van', 'Larger vehicles for transporting passengers or cargo'),"
                 + "('Hatchback', 'Cars with a rear door that swings upward and offers versatile cargo space'),"
                 + "('Crossover', 'A blend of sedan and SUV characteristics'),"

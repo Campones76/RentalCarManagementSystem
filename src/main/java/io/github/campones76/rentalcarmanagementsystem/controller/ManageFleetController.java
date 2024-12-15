@@ -5,8 +5,14 @@ import io.github.campones76.rentalcarmanagementsystem.backend.DB.ConnectionDB;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.stage.Stage;
 
+import java.io.IOException;
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -26,6 +32,9 @@ public class ManageFleetController {
 
     @FXML
     private TableColumn<VehicleModel, Integer> yearColumn;
+
+    @FXML
+    private TableColumn<VehicleModel, Void> editColumn;
 
     @FXML
     private Button previousButton, nextButton; //cancelButton
@@ -50,6 +59,31 @@ public class ManageFleetController {
         locationColumn.setCellValueFactory(data -> data.getValue().locationProperty());
        // cancelButton.setOnAction(event -> goBack());
 
+        // Set up the "Edit" button in the editColumn
+        editColumn.setCellFactory(param -> new TableCell<VehicleModel, Void>() {
+            private final Button editButton = new Button("Edit");
+
+            {
+                editButton.setOnAction(event -> {
+                    // Get the selected vehicle in the table
+                    VehicleModel selectedVehicle = getTableView().getItems().get(getIndex());
+                    // Open the edit screen with the selected vehicle data
+                    openEditVehicleScreen(selectedVehicle);
+                });
+            }
+
+            @Override
+            public void updateItem(Void item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty) {
+                    setGraphic(null);
+                } else {
+                    setGraphic(editButton);
+                }
+            }
+        });
+
+
         // Load initial page
         loadPage(currentPage);
 
@@ -73,11 +107,27 @@ public class ManageFleetController {
         vehicleList.clear();
         int offset = (page - 1) * rowsPerPage;
 
-        String query = "SELECT v.vehicle_id, v.make, v.model, v.year, v.license_plate, v.status, l.name AS location " +
-                "FROM Vehicles v " +
-                "LEFT JOIN Locations l ON v.location_id = l.location_id " +
-                "ORDER BY v.vehicle_id " +
-                "OFFSET ? ROWS FETCH NEXT ? ROWS ONLY";
+        String query = "SELECT \n" +
+                "    v.vehicle_id, \n" +
+                "    v.make, \n" +
+                "    v.model, \n" +
+                "    v.colour, \n" +
+                "    v.transmission_type, \n" +
+                "    v.fuel_type, \n" +
+                "    v.engine_displacement, \n" +
+                "    v.horsepower, \n" +
+                "    v.year, \n" +
+                "    v.license_plate, \n" +
+                "    v.vin, \n" +
+                "    v.daily_rate, \n" +
+                "    v.status, \n" +
+                "    v.location_id, \n" +
+                "    v.category_id,\n" +
+                "    l.name AS location\n" +
+                "FROM Vehicles v \n" +
+                "LEFT JOIN Locations l ON v.location_id = l.location_id\n" +
+                "ORDER BY v.vehicle_id \n" +
+                "OFFSET ? ROWS FETCH NEXT ? ROWS ONLY\n";
 
         try (Connection connection = DriverManager.getConnection(connectionString);
              PreparedStatement statement = connection.prepareStatement(query)) {
@@ -90,10 +140,18 @@ public class ManageFleetController {
                             resultSet.getInt("vehicle_id"),
                             resultSet.getString("make"),
                             resultSet.getString("model"),
+                            resultSet.getString("colour"),
+                            resultSet.getString("transmission_type"),
+                            resultSet.getString("fuel_type"),
+                            resultSet.getString("engine_displacement"),
+                            resultSet.getInt("horsepower"),
                             resultSet.getInt("year"),
                             resultSet.getString("license_plate"),
+                            resultSet.getString("vin"),
+                            resultSet.getBigDecimal("daily_rate"),
                             resultSet.getString("status"),
-                            resultSet.getString("location")
+                            resultSet.getString("location"),  // Ensure 'location' is a valid field name
+                            resultSet.getInt("category_id")
                     );
                     vehicleList.add(vehicle);
                 }
@@ -106,6 +164,31 @@ public class ManageFleetController {
         vehicleTable.setItems(vehicleList);
         pageLabel.setText("Page " + page);
     }
+
+
+    private void openEditVehicleScreen(VehicleModel selectedVehicle) {
+        try {
+            // Load the FXML for the Edit Vehicle screen
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/EditVehicleView.fxml"));
+            Parent root = loader.load();
+
+            // Get the controller for the Edit Vehicle screen
+            EditVehicleController editController = loader.getController();
+
+            // Pass the selected vehicle data to the EditVehicleController
+            editController.initData(selectedVehicle);
+
+            // Create a new Stage (window) for editing the vehicle
+            Stage stage = new Stage();
+            stage.setTitle("Edit Vehicle");
+            stage.setScene(new Scene(root));
+            stage.show();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
    /*/ private void goBack() {
         io.github.campones76.rentalcarmanagementsystem.MainApp.loadPage("HomeView");
     }*/
